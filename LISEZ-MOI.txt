@@ -1,0 +1,16 @@
+SOFIANE'S PS4 HEN — première version personnalisée
+
+Contenu:
+- index.html : interface noire et rouge
+- sw.js : mise en cache de l'interface via Service Worker
+- manifest.webmanifest : métadonnées de l'application web
+
+Important:
+Cette version est une maquette/interface uniquement. Elle ne contient pas d'exploit,
+GoldHEN, payloads ni mécanisme de jailbreak. La mise en cache hors ligne dépend
+du navigateur et de l'hébergement HTTPS prenant en charge les Service Workers.
+Le cache de l'interface ne rend pas automatiquement un exploit disponible hors ligne.
+
+Pour tester: héberger le dossier sur un serveur HTTPS, puis ouvrir index.html
+depuis le navigateur compatible. Ne pas confondre cette maquette avec un host
+GoldHEN opérationnel.

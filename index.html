@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>Sofiane's PS4 HEN</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--red:#e32636;--bg:#090909;--panel:#171719;--muted:#a5a5aa}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#351014 0,#111 38%,#080808 78%);color:#fff;font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+main{width:min(1100px,94vw);margin:auto;padding:34px 0 24px}
+header{text-align:center;padding:22px 12px 28px}
+.mark{width:76px;height:76px;margin:0 auto 14px;border:2px solid var(--red);border-radius:20px;display:grid;place-items:center;background:linear-gradient(145deg,#242426,#0a0a0a);box-shadow:0 0 28px #e3263644}
+.mark span{font-size:30px;font-weight:900;letter-spacing:-3px}
+h1{font-size:clamp(28px,5vw,48px);letter-spacing:1px;margin:0}
+h1 em{font-style:normal;color:var(--red)}
+.subtitle{color:var(--muted);letter-spacing:3px;font-size:12px;margin-top:12px}
+.status{display:inline-block;border:1px solid #3a8b58;color:#8ee2a7;border-radius:99px;padding:7px 13px;font-size:12px;margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:linear-gradient(145deg,#1d1d20,#111113);border:1px solid #333;border-radius:16px;padding:22px;min-height:128px}
+.card h2{font-size:18px;margin:0 0 8px}
+.card p{color:var(--muted);font-size:14px;line-height:1.5;margin:0}
+.hero{grid-column:1/-1;text-align:center;padding:28px}
+.hero .hen{font-size:clamp(24px,4vw,38px);font-weight:900;letter-spacing:2px}
+.hero .hen span{color:var(--red)}
+.note{border-left:3px solid var(--red);background:#171113;padding:14px 16px;color:#d5d5d8;font-size:13px;line-height:1.5;margin-top:18px;border-radius:0 8px 8px 0}
+footer{text-align:center;color:#777;font-size:11px;letter-spacing:1.5px;padding:26px 10px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.hero{grid-column:auto}main{padding-top:18px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="mark" aria-label="Logo PS4 stylisé"><span>PS4</span></div>
+ <h1>SOFIANE'S <em>PS4 HEN</em></h1>
+ <div class="subtitle">PERSONAL CUSTOM HOST</div>
+ <div class="status">● INTERFACE PRÊTE</div>
+</header>
+<section class="grid">
+ <article class="card hero">
+  <div class="hen">GOLD<span>HEN</span></div>
+  <p style="margin-top:10px">Bienvenue sur ton espace PS4 personnalisé.</p>
+  <div class="note">Cette première version personnalise l'interface uniquement. Aucun exploit ni payload n'est inclus ou lancé par cette page.</div>
+ </article>
+ <article class="card"><h2>Console</h2><p>PlayStation 4 Fat<br>Firmware cible : 12.02</p></article>
+ <article class="card"><h2>Apparence</h2><p>Thème noir & rouge<br>Identité Sofiane's PS4 HEN</p></article>
+ <article class="card"><h2>Mode hors ligne</h2><p>La page peut être mise en cache comme interface statique. Le cache seul ne fournit pas les fichiers de jailbreak.</p></article>
+ <article class="card"><h2>À propos</h2><p>Édition personnelle • Interface optimisée pour écran TV.</p></article>
+</section>
+<footer>SOFIANE'S PS4 HEN • PERSONAL EDITION</footer>
+</main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
