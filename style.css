@@ -1,3 +1,4 @@
+
 html {
     background-image: none !important;
     background-color: #080809 !important;
@@ -36,7 +37,7 @@ body {
         );
     background-position: center top;
     background-repeat: no-repeat;
-    color: white;
+    color: #ffffff;
     font-family: "Segoe UI", Arial, Helvetica, sans-serif;
 }
 
@@ -58,8 +59,8 @@ body::before {
 
 #menu,
 #crypto,
-#progress,
-#tools,
+#progression,
+#outils,
 #lnx,
 #mods {
     position: relative;
@@ -74,7 +75,7 @@ h1 {
     letter-spacing: 0;
     text-shadow: 0.1em 0.1em 0.2em black;
     font-size: 25px;
-    color: white;
+    color: #ffffff;
 }
 
 #msgs {
@@ -128,7 +129,7 @@ hr {
     display: none;
 }
 
-#tools {
+#outils {
     display: none;
 }
 
@@ -140,7 +141,7 @@ hr {
     display: none;
 }
 
-/* SO'HEN BUTTONS */
+/* BOUTONS SO'HEN */
 
 .btn {
     background: linear-gradient(
@@ -151,7 +152,6 @@ hr {
     color: #ffffff;
     width: 227px;
     height: 46px;
-    padding-bottom: 5px;
     text-align: center;
     font-size: 20px;
     margin-top: 8px;
