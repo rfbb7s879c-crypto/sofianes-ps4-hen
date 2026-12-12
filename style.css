@@ -1,3 +1,4 @@
+
 html {
     background-image: none !important;
     background-color: #080809 !important;
@@ -140,11 +141,13 @@ hr {
     display: none;
 }
 
+/* SO'HEN BUTTONS */
+
 .btn {
     background: linear-gradient(
         180deg,
-        #07508a 0%,
-        #003263 100%
+        #a9233b 0%,
+        #650d20 100%
     );
     color: #ffffff;
     width: 227px;
@@ -156,7 +159,7 @@ hr {
     margin-bottom: 8px;
     margin-left: 5px;
     margin-right: 5px;
-    border: 1px solid #17619a;
+    border: 1px solid #bd354f;
     border-radius: 5px;
     box-shadow:
         0 3px 8px rgba(0, 0, 0, 0.45),
@@ -168,72 +171,72 @@ hr {
 .btn:hover {
     background: linear-gradient(
         180deg,
-        #0876c5 0%,
-        #004b91 100%
+        #d12c4b 0%,
+        #8b102c 100%
     );
-    border-color: #268bd0;
-    box-shadow: 0 0 12px rgba(0, 105, 217, 0.4);
+    border-color: #f04b68;
+    box-shadow: 0 0 12px rgba(210, 35, 70, 0.4);
 }
 
 .btn:active {
-    background: #00264d;
+    background: #480817;
 }
 
 .btn-onln {
     background: linear-gradient(
         180deg,
-        #167b16 0%,
-        #084708 100%
+        #a9233b 0%,
+        #650d20 100%
     );
-    border-color: #268c26;
+    border-color: #bd354f;
 }
 
 .btn-onln:hover {
     background: linear-gradient(
         180deg,
-        #229b22 0%,
-        #106510 100%
+        #d12c4b 0%,
+        #8b102c 100%
     );
-    border-color: #40bd40;
-    box-shadow: 0 0 12px rgba(30, 150, 30, 0.4);
+    border-color: #f04b68;
+    box-shadow: 0 0 12px rgba(210, 35, 70, 0.4);
 }
 
 .btn-alt {
     background: linear-gradient(
         180deg,
-        #a52b0b 0%,
-        #6b1905 100%
+        #7f172b 0%,
+        #420a18 100%
     );
-    border-color: #bd4725;
+    border-color: #a52b43;
 }
 
 .btn-alt:hover {
     background: linear-gradient(
         180deg,
-        #d44216 0%,
-        #8f2308 100%
+        #b52040 0%,
+        #650d20 100%
     );
-    border-color: #e56a3c;
-    box-shadow: 0 0 12px rgba(190, 55, 15, 0.4);
+    border-color: #d94360;
+    box-shadow: 0 0 12px rgba(190, 35, 65, 0.4);
 }
 
 .btn-multi {
     background: linear-gradient(
         180deg,
-        #c17b0b 0%,
-        #805006 100%
+        #bd354f 0%,
+        #72172c 100%
     );
-    border-color: #d49a2c;
+    border-color: #d44a64;
 }
 
 .btn-multi:hover {
     background: linear-gradient(
         180deg,
-        #e09a19 0%,
-        #a96b08 100%
+        #e34a66 0%,
+        #92213b 100%
     );
-    border-color: #f0b944;
-    box-shadow: 0 0 12px rgba(210, 145, 20, 0.4);
+    border-color: #f06b83;
+    box-shadow: 0 0 12px rgba(220, 55, 85, 0.4);
 }
 
 @media (orientation: portrait) {
