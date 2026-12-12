@@ -1,10 +1,77 @@
-<!DOCTYPE html>
-<html>
+
+<!doctype html>
+<html lang="fr">
 <head>
-<title>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by GamerHack</title>
-<link rel="stylesheet" href="../style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>Sofiane's PS4 HEN</title>
+
+<style>
+:root{--red:#e32636;--bg:#090909;--panel:#171719;--muted:#a5a5aa}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#351014 0,#111 38%,#080808 78%);color:#fff;font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+main{width:min(1100px,94vw);margin:auto;padding:34px 0 24px}
+header{text-align:center;padding:22px 12px 28px}
+.mark{width:76px;height:76px;margin:0 auto 14px;border:2px solid var(--red);border-radius:20px;display:grid;place-items:center;background:linear-gradient(145deg,#242426,#0a0a0a);box-shadow:0 0 28px #e3263644}
+.mark span{font-size:30px;font-weight:900;letter-spacing:-3px}
+h1{font-size:clamp(28px,5vw,48px);letter-spacing:1px;margin:0}
+h1 em{font-style:normal;color:var(--red)}
+.subtitle{color:var(--muted);letter-spacing:3px;font-size:12px;margin-top:12px}
+.status{display:inline-block;border:1px solid #3a8b58;color:#8ee2a7;border-radius:99px;padding:7px 13px;font-size:12px;margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:linear-gradient(145deg,#1d1d20,#111113);border:1px solid #333;border-radius:16px;padding:22px;min-height:128px}
+.card h2{font-size:18px;margin:0 0 8px}
+.card p{color:var(--muted);font-size:14px;line-height:1.5;margin:0}
+.hero{grid-column:1/-1;text-align:center;padding:28px}
+.hero .hen{font-size:clamp(24px,4vw,38px);font-weight:900;letter-spacing:2px}
+.hero .hen span{color:var(--red)}
+.note{border-left:3px solid var(--red);background:#171113;padding:14px 16px;color:#d5d5d8;font-size:13px;line-height:1.5;margin-top:18px;border-radius:0 8px 8px 0}
+footer{text-align:center;color:#777;font-size:11px;letter-spacing:1.5px;padding:26px 10px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.hero{grid-column:auto}main{padding-top:18px}}
+</style>
 </head>
+
 <body>
+<main>
+<header>
+<div class="mark"><span>PS4</span></div>
+<h1>SOFIANE'S <em>PS4 HEN</em></h1>
+<div class="subtitle">PERSONAL CUSTOM HOST</div>
+<div class="status" id="status">● INITIALISATION...</div>
+</header>
+
+<section class="grid">
+<article class="card hero">
+<div class="hen">GOLD<span>HEN</span></div>
+<p style="margin-top:10px">Bienvenue sur ton espace PS4 personnalisé.</p>
+<div class="note" id="msgs">Chargement automatique de GoldHEN 18.14...</div>
+</article>
+
+<article class="card">
+<h2>Console</h2>
+<p>PlayStation 4 Fat<br>Firmware cible : 12.02</p>
+</article>
+
+<article class="card">
+<h2>Apparence</h2>
+<p>Thème noir & rouge<br>Identité Sofiane's PS4 HEN</p>
+</article>
+
+<article class="card">
+<h2>Mode hors ligne</h2>
+<p>Hôte personnel avec cache hors ligne.</p>
+</article>
+
+<article class="card">
+<h2>À propos</h2>
+<p>Édition personnelle • Interface optimisée pour écran TV.</p>
+</article>
+</section>
+
+<footer>SOFIANE'S PS4 HEN • PERSONAL EDITION</footer>
+</main>
+
 <script>
 var uaFull = navigator.userAgent;
 var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
@@ -12,56 +79,38 @@ var isPS4 = match !== null;
 var fwVersion = isPS4 ? match[1] : "Unknown";
 var fwNum = parseFloat(fwVersion);
 
+function setStatus(msg) {
+  document.getElementById("msgs").textContent = msg;
+}
+
 function onScriptError() {
-    msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
+  setStatus("Fichier introuvable. Vérifie le cache du navigateur.");
 }
 
 if (!isPS4) {
-    document.addEventListener("DOMContentLoaded", () => {
-        msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
-    });
+  setStatus("Ce site est destiné à une PS4.");
+} else if (window.applicationCache.status == 0) {
+  if (fwNum == 5.05 || fwNum == 5.07) {
+    window.location.replace("cache505.html");
+  } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+    window.location.replace("cache700.html");
+  } else if (fwNum >= 9.00 && fwNum <= 14.02) {
+    window.location.replace("cachewobkot.html");
+  } else {
+    setStatus("Firmware non pris en charge : " + fwVersion);
+  }
+} else if (fwNum >= 9.00 && fwNum <= 14.02) {
+  setStatus("Chargement automatique de GoldHEN 18.14...");
+  var script = document.createElement("script");
+  script.src = "wobkot/main.js";
+  script.onerror = onScriptError;
+  document.head.appendChild(script);
 } else {
-    if (window.applicationCache.status == '0') {
-        if (fwNum == 5.05 || fwNum == 5.07) {
-            window.location.replace("cache505.html");
-        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
-            window.location.replace("cache700.html");
-        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
-            window.location.replace("cachewobkot.html");
-        } else {
-            document.addEventListener("DOMContentLoaded", () => {
-                msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
-            });
-        }
-    } else {
-        if (fwNum == 5.05 || fwNum == 5.07) {
-            var script = document.createElement('script');
-            script.src = "505/exploit.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 7.00 && fwNum <= 8.52) {
-            var script = document.createElement('script');
-            script.type = 'module';
-            script.src = "700/alert.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 9.00 && fwNum <= 14.02) {
-            var script = document.createElement('script');
-            script.src = "wobkot/main.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-    }
+  setStatus("Firmware non pris en charge : " + fwVersion);
 }
-</script>
-<h1>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by GamerHack</h1>
-<hr>
-<br>
-<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Loading GoldHEN v2.4b18.14... Please Wait</h1>
-<h1 style="margin-top: 43px;">Special Thanks to:<a href="https://twitter.com/_AlAzif" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@_AlAzif</a>ChendoChap<a href="https://x.com/Kameleonre_" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Kameleonre_</a>SiSTR0 Abc ...</h1>
-<script>
+
+document.getElementById("status").textContent =
+  isPS4 ? "● CONSOLE DÉTECTÉE" : "● MODE NAVIGATION";
 </script>
 </body>
 </html>
